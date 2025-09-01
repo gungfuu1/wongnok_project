@@ -58,7 +58,11 @@ export default function Home() {
       console.log('error fetching')
     },
     onSuccess: (data) => {
-      setRecipesData(data)
+      if (data) {
+        setRecipesData(data)
+      } else {
+        setRecipesData({ results: [], total: 0 })
+      }
     },
   })
   const limitDataPerPage = 5
